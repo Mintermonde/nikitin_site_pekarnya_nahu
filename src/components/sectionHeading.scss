@@ -1,0 +1,40 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1 1 0;
+    min-width: 24px;
+    border-top: 1.5px dashed $color-line;
+  }
+
+  &__title {
+    color: $color-purple;
+    font-size: clamp(26px, 2.95vw, 38px);
+    font-weight: 800;
+    line-height: normal;
+    white-space: nowrap;
+  }
+}
+
+@include below(720px) {
+  .section-heading {
+    gap: 10px;
+
+    &::before,
+    &::after {
+      min-width: 12px;
+    }
+
+    &__title {
+      font-size: clamp(17px, 4.8vw, 26px);
+    }
+  }
+}

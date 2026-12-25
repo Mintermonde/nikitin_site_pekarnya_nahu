@@ -1,0 +1,13 @@
+@use './variables' as *;
+
+@mixin container {
+  width: $container-width;
+  max-width: $container-max;
+  margin-inline: auto;
+}
+
+@mixin below($width) {
+  @media (max-width: $width) {
+    @content;
+  }
+}

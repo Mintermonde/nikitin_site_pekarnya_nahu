@@ -1,0 +1,51 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.articles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  background-color: $color-page;
+
+  &__inner {
+    @include container;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .section-heading {
+    margin-bottom: 44px;
+  }
+
+  &__grid {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 28px;
+    width: 100%;
+  }
+}
+
+@include below(900px) {
+  .articles__grid {
+    gap: 16px;
+  }
+}
+
+@include below(720px) {
+  .articles {
+    .section-heading {
+      margin-bottom: 16px;
+    }
+
+    &__grid {
+      gap: 8px;
+    }
+
+    .progress-dots {
+      margin-top: 14px;
+    }
+  }
+}

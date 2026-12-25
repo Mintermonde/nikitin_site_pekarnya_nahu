@@ -1,0 +1,73 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.bestsellers {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  background-color: $color-page;
+
+  &__inner {
+    @include container;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .section-heading {
+    margin-bottom: 22px;
+  }
+
+  &__toolbar {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    margin-bottom: 18px;
+  }
+
+  &__see-all {
+    color: $color-coral;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  &__grid {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 28px;
+    width: 100%;
+  }
+}
+
+@include below(900px) {
+  .bestsellers__grid {
+    gap: 16px;
+  }
+}
+
+@include below(720px) {
+  .bestsellers {
+    &__inner {
+      padding-block: 12px;
+    }
+
+    .section-heading {
+      margin-bottom: 12px;
+    }
+
+    &__toolbar {
+      display: none;
+    }
+
+    &__grid {
+      gap: 8px;
+    }
+
+    .progress-dots {
+      margin-top: 14px;
+    }
+  }
+}

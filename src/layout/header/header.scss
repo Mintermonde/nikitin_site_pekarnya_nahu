@@ -1,0 +1,106 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 5;
+
+  &__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: $container-width;
+    max-width: $container-max;
+    height: 70px;
+    margin-inline: auto;
+    padding-inline: 36px;
+    border-radius: 0 0 18px 18px;
+    background-color: $color-surface;
+    box-shadow: 0 8px 28px rgba(196, 86, 200, 0.22);
+  }
+
+  &__logo {
+    display: inline-flex;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+
+    img {
+      width: auto;
+      height: 30px;
+    }
+  }
+
+  &__menu {
+    display: flex;
+    align-items: center;
+    gap: 54px;
+  }
+
+  &__link {
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    color: $color-ink;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $color-purple;
+    }
+  }
+
+  &__tools {
+    img {
+      width: auto;
+      height: 22px;
+    }
+  }
+}
+
+@include below(900px) {
+  .header {
+    &__bar {
+      padding-inline: 20px;
+    }
+
+    &__menu {
+      gap: 24px;
+    }
+  }
+}
+
+@include below(640px) {
+  .header {
+    &__bar {
+      height: 56px;
+      padding-inline: 16px;
+    }
+
+    &__logo img {
+      height: 24px;
+    }
+
+    &__menu {
+      gap: 14px;
+    }
+
+    &__link {
+      font-size: 13px;
+    }
+
+    &__tools img {
+      height: 18px;
+    }
+  }
+}
+
+@include below(480px) {
+  .header__tools {
+    display: none;
+  }
+}

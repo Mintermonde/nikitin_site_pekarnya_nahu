@@ -1,0 +1,78 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.review-card {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 36px 40px;
+  border-bottom: 3px solid rgba(235, 130, 240, 0.55);
+  border-radius: 14px;
+  background-color: $color-surface;
+  box-shadow: 0 8px 26px rgba(210, 120, 215, 0.14);
+
+  &__author {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-bottom: 26px;
+  }
+
+  &__avatar {
+    flex: none;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  &__name {
+    margin-bottom: 6px;
+    color: $color-ink-strong;
+    font-size: clamp(19px, 1.7vw, 22px);
+    font-weight: 700;
+    line-height: normal;
+  }
+
+  &__city {
+    color: $color-body-soft;
+    font-size: 14px;
+  }
+
+  &__text {
+    color: $color-body-soft;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+}
+
+@include below(720px) {
+  .review-card {
+    padding: 14px 12px;
+    border-bottom-width: 2px;
+    border-radius: 10px;
+
+    &__author {
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    &__avatar {
+      width: 40px;
+      height: 40px;
+    }
+
+    &__name {
+      margin-bottom: 2px;
+      font-size: 13px;
+    }
+
+    &__city {
+      font-size: 9.5px;
+    }
+
+    &__text {
+      font-size: 9.5px;
+      line-height: 1.55;
+    }
+  }
+}
